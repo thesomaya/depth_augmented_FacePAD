@@ -1,7 +1,10 @@
 import os
 import random
-import torch.datasets as Dataset
-
+import cv2
+import numpy as np
+import torch
+from torch.utils.data import Dataset
+from torchvision.transforms import functional as F
 
 ##################################################################################
 ############# Dataset Class -  Img (or Depth) > 3channel) for OULU_NPU ###########
@@ -114,8 +117,6 @@ class VideoDataset3ch_OULU(Dataset):
         # Handle the case where no frames were loaded
         if not frames:
             print(f"No frames loaded for video: {video_path}, indices: {frame_indices}")
-            with open(os.path.join(args.log_dir, 'training_log.txt'), 'a') as log_file:
-                log_file.write(f"No frames loaded for video: {video_path}, indices: {frame_indices}")
 
             # Handle empty frames list by appending a black frame of the expected size
             placeholder_frame = np.zeros((224, 224, 1 if is_depth else 3), dtype=np.uint8)
@@ -315,8 +316,6 @@ class VideoDataset4ch_OULU(Dataset):
         # Handle the case where no frames were loaded
         if not frames:
             print(f"No frames loaded for video: {video_path}, indices: {frame_indices}")
-            with open(os.path.join(args.log_dir, 'training_log.txt'), 'a') as log_file:
-                log_file.write(f"No frames loaded for video: {video_path}, indices: {frame_indices}")
 
             # Handle empty frames list by appending a black frame of the expected size
             placeholder_frame = np.zeros((224, 224, 1 if is_depth else 3), dtype=np.uint8)
@@ -456,8 +455,6 @@ class VideoDataset3ch(Dataset):
         # Handle the case where no frames were loaded
         if not frames:
             print(f"No frames loaded for video: {video_path}, indices: {frame_indices}")
-            with open(os.path.join(args.log_dir, 'training_log.txt'), 'a') as log_file:
-                log_file.write(f"No frames loaded for video: {video_path}, indices: {frame_indices}")
 
             # Handle empty frames list by appending a black frame of the expected size
             placeholder_frame = np.zeros((224, 224, 1 if is_depth else 3), dtype=np.uint8)
@@ -600,8 +597,6 @@ class VideoDataset4ch(Dataset):
         # Handle the case where no frames were loaded
         if not frames:
             print(f"No frames loaded for video: {video_path}, indices: {frame_indices}")
-            with open(os.path.join(args.log_dir, 'training_log.txt'), 'a') as log_file:
-                log_file.write(f"No frames loaded for video: {video_path}, indices: {frame_indices}")
 
             # Handle empty frames list by appending a black frame of the expected size
             placeholder_frame = np.zeros((224, 224, 1 if is_depth else 3), dtype=np.uint8)
